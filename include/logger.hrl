@@ -1,20 +1,17 @@
 -ifndef(PRINT).
 
+-include_lib("kernel/include/logger.hrl").
+
 -define(PRINT(Format, Args), io:format(Format, Args)).
 
--define(DEBUG(Format, Args),
-    lager:debug(Format, Args)).
+-define(DEBUG(Format, Args), ?LOG_DEBUG(Format, Args)).
 
--define(INFO_MSG(Format, Args),
-    lager:info(Format, Args)).
+-define(INFO_MSG(Format, Args), ?LOG_INFO(Format, Args)).
 
--define(WARNING_MSG(Format, Args),
-    lager:warning(Format, Args)).
+-define(WARNING_MSG(Format, Args), ?LOG_WARNING(Format, Args)).
 
--define(ERROR_MSG(Format, Args),
-    lager:error(Format, Args)).
+-define(ERROR_MSG(Format, Args), ?LOG_ERROR(Format, Args)).
 
--define(CRITICAL_MSG(Format, Args),
-    lager:critical(Format, Args)).
+-define(CRITICAL_MSG(Format, Args), ?LOG_CRITICAL(Format, Args)).
 
 -endif.
